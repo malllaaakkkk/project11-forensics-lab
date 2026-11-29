@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reconnaissance Technical Report</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; color: #222; }
+h1 { color: #1a1a2e; border-bottom: 3px solid #e94560; padding-bottom: 10px; }
+h2 { color: #16213e; margin-top: 40px; border-left: 5px solid #0f3460; padding-left: 10px; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; font-size: 13px; }
+th { background: #0f3460; color: white; }
+tr:nth-child(even) { background: #f0f0f0; }
+.critical { color: white; background: #c0392b; padding: 2px 8px; border-radius: 4px; }
+.high { color: white; background: #e67e22; padding: 2px 8px; border-radius: 4px; }
+.medium { color: white; background: #f1c40f; padding: 2px 8px; border-radius: 4px; }
+.low { color: white; background: #27ae60; padding: 2px 8px; border-radius: 4px; }
+.info { color: white; background: #7f8c8d; padding: 2px 8px; border-radius: 4px; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<h1>Professional Reconnaissance Framework — Technical Report</h1>
+<p><strong>Generated:</strong> 2026-11-28T09:10:45.441095</p>
+
+<h2>01. Project Overview</h2>
+<p>This report documents an authorized reconnaissance exercise performed against three lab targets
+(Metasploitable2, Ubuntu1, Ubuntu2) inside an isolated VMware Host-Only network, as part of the
+CET332 Digital Forensics and Incident Investigation project (Fall 2026).</p>
+
+<h2>02. Scope</h2>
+<p>Allowed scope: 192.168.153.0/24</p>
+<table>
+<tr><th>Target</th><th>IP</th><th>In Scope</th></tr>
+<tr><td>Metasploitable2</td><td>192.168.153.136</td><td>Yes</td></tr>
+<tr><td>Ubuntu1</td><td>192.168.153.137</td><td>Yes</td></tr>
+<tr><td>Ubuntu2</td><td>192.168.153.135</td><td>Yes</td></tr>
+</table>
+
+<h2>03. Host Discovery</h2>
+<table>
+<tr><th>IP Address</th><th>MAC Address</th><th>Vendor</th><th>Detected By</th></tr>
+<tr><td>192.168.153.1</td><td>00:50:56:c0:00:08</td><td>VMware, Inc.</td><td>arp-scan, netdiscover, nmap</td></tr>
+<tr><td>192.168.153.129</td><td>N/A</td><td>N/A</td><td>nmap</td></tr>
+<tr><td>192.168.153.135</td><td>00:0c:29:c2:99:0a</td><td>VMware, Inc.</td><td>arp-scan, netdiscover, nmap</td></tr>
+<tr><td>192.168.153.136</td><td>00:0c:29:56:53:e0</td><td>VMware, Inc.</td><td>arp-scan, netdiscover, nmap</td></tr>
+<tr><td>192.168.153.137</td><td>00:0c:29:57:9c:50</td><td>VMware, Inc.</td><td>arp-scan, netdiscover, nmap</td></tr>
+<tr><td>192.168.153.2</td><td>00:50:56:f3:73:15</td><td>VMware, Inc.</td><td>arp-scan, netdiscover, nmap</td></tr>
+<tr><td>192.168.153.254</td><td>00:50:56:fa:d5:8c</td><td>VMware, Inc.</td><td>arp-scan, netdiscover, nmap</td></tr>
+</table>
+
+<h2>04. Port Scanning &amp; Service Enumeration</h2>
+<table>
+<tr><th>Target</th><th>Port</th><th>Protocol</th><th>State</th><th>Service</th><th>Product</th><th>Version</th></tr>
+<tr><td>Metasploitable2</td><td>21</td><td>tcp</td><td>open</td><td>ftp</td><td>vsftpd</td><td>2.3.4</td></tr>
+<tr><td>Metasploitable2</td><td>22</td><td>tcp</td><td>open</td><td>ssh</td><td>OpenSSH</td><td>4.7p1 Debian 8ubuntu1</td></tr>
+<tr><td>Metasploitable2</td><td>23</td><td>tcp</td><td>open</td><td>telnet</td><td>Linux telnetd</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>25</td><td>tcp</td><td>open</td><td>smtp</td><td>Postfix smtpd</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>80</td><td>tcp</td><td>open</td><td>http</td><td>Apache httpd</td><td>2.2.8</td></tr>
+<tr><td>Metasploitable2</td><td>111</td><td>tcp</td><td>open</td><td>rpcbind</td><td></td><td>2</td></tr>
+<tr><td>Metasploitable2</td><td>139</td><td>tcp</td><td>open</td><td>netbios-ssn</td><td>Samba smbd</td><td>3.X - 4.X</td></tr>
+<tr><td>Metasploitable2</td><td>445</td><td>tcp</td><td>open</td><td>netbios-ssn</td><td>Samba smbd</td><td>3.X - 4.X</td></tr>
+<tr><td>Metasploitable2</td><td>512</td><td>tcp</td><td>open</td><td>exec</td><td>netkit-rsh rexecd</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>513</td><td>tcp</td><td>open</td><td>login</td><td></td><td></td></tr>
+<tr><td>Metasploitable2</td><td>514</td><td>tcp</td><td>open</td><td>tcpwrapped</td><td></td><td></td></tr>
+<tr><td>Metasploitable2</td><td>1099</td><td>tcp</td><td>open</td><td>java-rmi</td><td>GNU Classpath grmiregistry</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>1524</td><td>tcp</td><td>open</td><td>bindshell</td><td>Metasploitable root shell</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>2049</td><td>tcp</td><td>open</td><td>nfs</td><td></td><td>2-4</td></tr>
+<tr><td>Metasploitable2</td><td>2121</td><td>tcp</td><td>open</td><td>ftp</td><td>ProFTPD</td><td>1.3.1</td></tr>
+<tr><td>Metasploitable2</td><td>3306</td><td>tcp</td><td>open</td><td>mysql</td><td>MySQL</td><td>5.0.51a-3ubuntu5</td></tr>
+<tr><td>Metasploitable2</td><td>3632</td><td>tcp</td><td>open</td><td>distccd</td><td>distccd</td><td>v1</td></tr>
+<tr><td>Metasploitable2</td><td>5432</td><td>tcp</td><td>open</td><td>postgresql</td><td>PostgreSQL DB</td><td>8.3.0 - 8.3.7</td></tr>
+<tr><td>Metasploitable2</td><td>5900</td><td>tcp</td><td>open</td><td>vnc</td><td>VNC</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>6000</td><td>tcp</td><td>open</td><td>X11</td><td></td><td></td></tr>
+<tr><td>Metasploitable2</td><td>6667</td><td>tcp</td><td>open</td><td>irc</td><td>UnrealIRCd</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>6697</td><td>tcp</td><td>open</td><td>irc</td><td>UnrealIRCd</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>8009</td><td>tcp</td><td>open</td><td>ajp13</td><td>Apache Jserv</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>8180</td><td>tcp</td><td>open</td><td>http</td><td>Apache Tomcat/Coyote JSP engine</td><td>1.1</td></tr>
+<tr><td>Metasploitable2</td><td>8787</td><td>tcp</td><td>open</td><td>drb</td><td>Ruby DRb RMI</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>41562</td><td>tcp</td><td>open</td><td>java-rmi</td><td>GNU Classpath grmiregistry</td><td></td></tr>
+<tr><td>Metasploitable2</td><td>43262</td><td>tcp</td><td>open</td><td>mountd</td><td></td><td>1-3</td></tr>
+<tr><td>Metasploitable2</td><td>57447</td><td>tcp</td><td>open</td><td>nlockmgr</td><td></td><td>1-4</td></tr>
+<tr><td>Metasploitable2</td><td>60706</td><td>tcp</td><td>open</td><td>status</td><td></td><td>1</td></tr>
+<tr><td>Metasploitable2</td><td>53</td><td>udp</td><td>open</td><td>domain</td><td></td><td></td></tr>
+<tr><td>Metasploitable2</td><td>137</td><td>udp</td><td>open</td><td>netbios-ns</td><td></td><td></td></tr>
+<tr><td>Ubuntu1</td><td>80</td><td>tcp</td><td>open</td><td>http</td><td>nginx</td><td>1.24.0</td></tr>
+<tr><td>Ubuntu1</td><td>5201</td><td>tcp</td><td>open</td><td>iperf3</td><td></td><td></td></tr>
+</table>
+<div class="note">Note: SSH (port 22) on Ubuntu1 was enabled after this scan was performed to support
+the planned attack scenario. This is documented here for transparency rather than re-running the full scan.</div>
+
+<h2>05. OS Fingerprinting</h2>
+<table>
+<tr><th>Target</th><th>Best OS Match</th><th>Accuracy</th></tr>
+<tr><td>Metasploitable2</td><td>Linux 2.6.9 - 2.6.33</td><td>100%</td></tr>
+<tr><td>Ubuntu1</td><td>Linux 4.15 - 5.19</td><td>97%</td></tr>
+<tr><td>Ubuntu2</td><td>Linux 2.6.11</td><td>100%</td></tr>
+</table>
+
+<h2>06. Network Traffic Analysis</h2>
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>DNS Entries Captured</td><td>1291</td></tr>
+<tr><td>HTTP Requests Captured</td><td>34453</td></tr>
+<tr><td>SSH Sessions Captured</td><td>3</td></tr>
+</table>
+
+<h2>07. Security Findings &amp; Risk Assessment</h2>
+<table>
+<tr><th>Target</th><th>Open Ports</th><th>Total Findings</th><th>Overall Risk</th></tr>
+<tr><td>Metasploitable2</td><td>31</td><td>32</td><td><span class='critical'>CRITICAL</span></td></tr>
+<tr><td>Ubuntu1</td><td>2</td><td>2</td><td><span class='low'>LOW</span></td></tr>
+<tr><td>Ubuntu2</td><td>0</td><td>0</td><td><span class='info'>INFO</span></td></tr>
+</table>
+
+<h2>08. Detailed Findings</h2>
+<h3>Metasploitable2 — Overall Risk: CRITICAL</h3><table><tr><th>Port</th><th>Service</th><th>Risk Level</th><th>Reason</th><th>Evidence Source</th></tr><tr><td>21</td><td>ftp</td><td><span class='high'>HIGH</span></td><td>FTP service exposed — often allows anonymous login or weak credentials</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>22</td><td>ssh</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>23</td><td>telnet</td><td><span class='high'>HIGH</span></td><td>Telnet is an unencrypted remote access protocol — credentials are sent in plaintext</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>25</td><td>smtp</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>80</td><td>http</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>111</td><td>rpcbind</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>139</td><td>netbios-ssn</td><td><span class='medium'>MEDIUM</span></td><td>SMB file sharing — common target for lateral movement and known exploits</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>445</td><td>netbios-ssn</td><td><span class='medium'>MEDIUM</span></td><td>SMB file sharing — common target for lateral movement and known exploits</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>512</td><td>exec</td><td><span class='high'>HIGH</span></td><td>rexec/rsh-style service — legacy remote execution, often insecure</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>513</td><td>login</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>514</td><td>tcpwrapped</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>1099</td><td>java-rmi</td><td><span class='medium'>MEDIUM</span></td><td>Java RMI registry — known remote code execution vector in misconfigured setups</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>1524</td><td>bindshell</td><td><span class='high'>HIGH</span></td><td>rsh-style service — legacy remote execution, often insecure</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>2049</td><td>nfs</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>2121</td><td>ftp</td><td><span class='high'>HIGH</span></td><td>FTP service exposed — often allows anonymous login or weak credentials</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>3306</td><td>mysql</td><td><span class='medium'>MEDIUM</span></td><td>Database service exposed — should not be reachable from untrusted networks</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>3632</td><td>distccd</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>5432</td><td>postgresql</td><td><span class='medium'>MEDIUM</span></td><td>Database service exposed — should not be reachable from untrusted networks</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>5900</td><td>vnc</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>6000</td><td>X11</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>6667</td><td>irc</td><td><span class='medium'>MEDIUM</span></td><td>IRC service — historically associated with backdoored builds (e.g. UnrealIRCd)</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>6697</td><td>irc</td><td><span class='medium'>MEDIUM</span></td><td>IRC service — historically associated with backdoored builds (e.g. UnrealIRCd)</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>8009</td><td>ajp13</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>8180</td><td>http</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>8787</td><td>drb</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>41562</td><td>java-rmi</td><td><span class='medium'>MEDIUM</span></td><td>Java RMI registry — known remote code execution vector in misconfigured setups</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>43262</td><td>mountd</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>57447</td><td>nlockmgr</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>60706</td><td>status</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>53</td><td>domain</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>137</td><td>netbios-ns</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>80</td><td>http</td><td><span class='low'>LOW</span></td><td>Missing security headers (X-Frame-Options / X-Content-Type-Options) detected by Nikto</td><td>Nikto web scan (Module 5)</td></tr></table><h3>Ubuntu1 — Overall Risk: LOW</h3><table><tr><th>Port</th><th>Service</th><th>Risk Level</th><th>Reason</th><th>Evidence Source</th></tr><tr><td>80</td><td>http</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr><tr><td>5201</td><td>iperf3</td><td><span class='low'>LOW</span></td><td>Open port with no known high-risk service signature identified</td><td>Nmap service/version scan (Module 4)</td></tr></table><h3>Ubuntu2 — Overall Risk: INFO</h3><table><tr><th>Port</th><th>Service</th><th>Risk Level</th><th>Reason</th><th>Evidence Source</th></tr></table>
+<h2>09. Evidence Integrity</h2>
+<p>All output files were hashed using SHA-256 after collection. Full manifest available in
+<code>07_Integrity/SHA256_Manifest.txt</code>.</p>
+<table>
+<tr><th>File</th><th>Size (bytes)</th><th>SHA-256</th></tr>
+<tr><td>01_Network_Capture/capture_metadata.json</td><td>202</td><td style='font-size:10px'>609816f659b741684726905ac551c3d6655466e7a0e99758fdb98d07cb830326</td></tr>
+<tr><td>01_Network_Capture/baseline_recon_20261128_081538.pcap</td><td>79737463</td><td style='font-size:10px'>8ef36c15556c6a49b370bc4568c63d0f2e56c499195f48838f1cb9e2f8e3c7ba</td></tr>
+<tr><td>01_Network_Capture/baseline_recon_20261128_080835.pcap</td><td>79940558</td><td style='font-size:10px'>ee58342b4040114108516709f1329da9c2a17a9de88f01f3b3b0074e56c080d7</td></tr>
+<tr><td>02_Network_Discovery/Discovered_Hosts.csv</td><td>644</td><td style='font-size:10px'>f3d5c50969cb2a97d735176a0fc1c91aade83965a1a3d27bbd90dec3ab9cba52</td></tr>
+<tr><td>03_Port_Service_Analysis/nmap_192.168.153.136.xml</td><td>8940</td><td style='font-size:10px'>7034aefd92dc380203cc2c0c21f3619fe3031df834eb4f2f22540089dac5a62f</td></tr>
+<tr><td>03_Port_Service_Analysis/nmap_192.168.153.135.xml</td><td>3160</td><td style='font-size:10px'>9eec875c7fffdc4862a0418edf6ca6be678dab3c91a3a3e5b722124464d7d91a</td></tr>
+<tr><td>03_Port_Service_Analysis/nmap_udp_192.168.153.135.xml</td><td>4632</td><td style='font-size:10px'>ebcb840fae166c8507ce0fa1c8162be3c15ea78f7543dd3383a1ea6b4a21849d</td></tr>
+<tr><td>03_Port_Service_Analysis/OS_Detection.json</td><td>2126</td><td style='font-size:10px'>fef11c00a1628204027e2be4a5eeab7896ae6a23fc27c269eb4922b4dfceadb0</td></tr>
+<tr><td>03_Port_Service_Analysis/nmap_udp_192.168.153.137.xml</td><td>4566</td><td style='font-size:10px'>4acbc24001c5bd3477b2bde1e150aa95635b6443023b8aca8a2112db6c60a18e</td></tr>
+<tr><td>03_Port_Service_Analysis/nmap_192.168.153.137.xml</td><td>6404</td><td style='font-size:10px'>496c3f8da24c3183fb4b9c269a520e263a7e969ba9c8f1bb46a7dc19473d52fc</td></tr>
+<tr><td>03_Port_Service_Analysis/TCP_Ports.csv</td><td>4948</td><td style='font-size:10px'>cd0fd7294aa10db9259a634c923a0546c7ce946985cb2efefb5042169c0f84ec</td></tr>
+<tr><td>03_Port_Service_Analysis/nmap_udp_192.168.153.136.xml</td><td>4554</td><td style='font-size:10px'>88697f11cdab26e62742392b3dc554f395d00141222100218ca825855b7aaeea</td></tr>
+<tr><td>04_Application_Enumeration/TLS_Analysis.json</td><td>666</td><td style='font-size:10px'>d8c4c997c3b4d633b3385b96cc24928d82a21836bd78cd9d992998783f8378c3</td></tr>
+<tr><td>04_Application_Enumeration/DNS_Results.json</td><td>598</td><td style='font-size:10px'>40b07c08d62ba7ddbc13037eca0bdad6eb0fb372dd862fc65a8f119462459b71</td></tr>
+<tr><td>04_Application_Enumeration/Web_Analysis.json</td><td>7828</td><td style='font-size:10px'>44e24e466a30e65d40ba778fba4378fc39b155268590d0fa7e0be85994a4fa15</td></tr>
+<tr><td>05_Security_Assessment/Findings.json</td><td>14504</td><td style='font-size:10px'>cae262b7d65d9ef41e85d4d27eaa15c2e5d47586b1eee935fcc212a0454a4890</td></tr>
+<tr><td>05_Security_Assessment/Risk_Assessment.csv</td><td>126</td><td style='font-size:10px'>a2c140f35f1f93d155ec7b0782d3365409839b86bcf17562b55d61976c957304</td></tr>
+<tr><td>06_Traffic_Analysis/http_metadata.csv</td><td>4283388</td><td style='font-size:10px'>b417e7a419122b513bf95c82f2fc906188043b6e150df3165f5b2dd137bc7c36</td></tr>
+<tr><td>06_Traffic_Analysis/Traffic_Analysis_Summary.json</td><td>37876747</td><td style='font-size:10px'>909b9db7f6a9c31766ad9c67e2e483f839fa7c1e234efa5b5c6f7acdfb5aefb2</td></tr>
+<tr><td>06_Traffic_Analysis/protocol_statistics.txt</td><td>5217</td><td style='font-size:10px'>d3d33f026b93a13fcd3604d41e5128152756d9f38a854bd590a90804f206a2a7</td></tr>
+<tr><td>06_Traffic_Analysis/tshark_connections.csv</td><td>37613079</td><td style='font-size:10px'>fedc9a71feade193668dc2056aa794e215ae6c2239688f2b92dc5fefddbca32a</td></tr>
+<tr><td>06_Traffic_Analysis/dns_traffic.csv</td><td>129450</td><td style='font-size:10px'>44b7c91531664936901d041a6e6899591a3e7b622448ccfe75aa1e6ade5ca4c7</td></tr>
+<tr><td>06_Traffic_Analysis/ssh_metadata.csv</td><td>404</td><td style='font-size:10px'>5a16dc096b40a776ef096041b56b720a9742f2849a24a80e18b71e9490adb44a</td></tr>
+</table>
+
+<h2>10. Limitations</h2>
+<ul>
+<li>No HTTPS/TLS services were found open on any target; TLS assessment results are limited by design.</li>
+<li>No dedicated DNS server exists in the lab; DNS enumeration results are minimal.</li>
+<li>SSH on Ubuntu1 was enabled after the initial port scan; see note in Section 04.</li>
+<li>Risk levels are based on a documented, explainable rule set — not an exhaustive vulnerability database.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+setg ConsoleLogging true
+spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/R03_change_user.log
+sessions -l
+sessions -C 'useradd -m -s /bin/bash forensic_evidence; echo 'forensic_evidence:Password123!' | chpasswd; id forensic_evidence' -i 1
+sleep 4
+sessions -l
+spool off
+exit -y

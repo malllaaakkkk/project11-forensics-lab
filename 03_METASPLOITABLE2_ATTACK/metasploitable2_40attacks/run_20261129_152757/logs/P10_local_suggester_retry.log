@@ -1,0 +1,10 @@
+[1m[34m[*][0m Spooling to file /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/P10_local_suggester_retry.log...
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P10_local_suggester_retry.rc)> use post/multi/recon/local_exploit_suggester
+[0mresource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P10_local_suggester_retry.rc)> set SESSION 1
+[0mSESSION => 1
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P10_local_suggester_retry.rc)> run
+[0m[1m[31m[-][0m Session not found
+[1m[34m[*][0m Post module execution completed
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P10_local_suggester_retry.rc)> sleep 4
+[0mresource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P10_local_suggester_retry.rc)> spool off
+[0m

@@ -1,0 +1,17 @@
+[1m[34m[*][0m Processing /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P06_ssh_creds.rc for ERB directives.
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P06_ssh_creds.rc)> setg ConsoleLogging true
+[0mConsole logging is now enabled.
+ConsoleLogging => true
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P06_ssh_creds.rc)> spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/P06_ssh_creds.log
+[0m[1m[34m[*][0m Spooling to file /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/P06_ssh_creds.log...
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P06_ssh_creds.rc)> use post/multi/gather/ssh_creds
+[0mresource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P06_ssh_creds.rc)> set SESSION 1
+[0mSESSION => 1
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P06_ssh_creds.rc)> run
+[0m[1m[31m[-][0m Msf::OptionValidateError The following options failed to validate: SESSION.
+[1m[34m[*][0m Post module execution completed
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P06_ssh_creds.rc)> sleep 4
+[0mresource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P06_ssh_creds.rc)> spool off
+[0m[1m[34m[*][0m Spooling is now disabled
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P06_ssh_creds.rc)> exit -y
+[0m

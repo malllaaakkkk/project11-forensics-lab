@@ -1,0 +1,8 @@
+setg ConsoleLogging true
+spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/R02_privesc_nmap.log
+sessions -l
+sessions -C 'nmap --interactive; !sh' -i 1
+sleep 4
+sessions -l
+spool off
+exit -y

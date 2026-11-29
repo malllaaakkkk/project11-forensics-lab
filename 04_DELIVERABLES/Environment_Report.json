@@ -1,0 +1,104 @@
+{
+    "timestamp": "2026-11-28T07:29:22.866395",
+    "os_check": {
+        "status": "OK",
+        "details": "Running on Kali Linux"
+    },
+    "network_interfaces": {
+        "status": "OK",
+        "interfaces": [
+            {
+                "interface": "eth0",
+                "ip": "192.168.153.129",
+                "netmask": "255.255.255.0"
+            }
+        ]
+    },
+    "tools_check": {
+        "nmap": {
+            "status": "FOUND",
+            "path": "/usr/bin/nmap"
+        },
+        "masscan": {
+            "status": "FOUND",
+            "path": "/usr/bin/masscan"
+        },
+        "arp-scan": {
+            "status": "FOUND",
+            "path": "/usr/sbin/arp-scan"
+        },
+        "netdiscover": {
+            "status": "FOUND",
+            "path": "/usr/sbin/netdiscover"
+        },
+        "nikto": {
+            "status": "FOUND",
+            "path": "/usr/bin/nikto"
+        },
+        "gobuster": {
+            "status": "FOUND",
+            "path": "/usr/bin/gobuster"
+        },
+        "whatweb": {
+            "status": "FOUND",
+            "path": "/usr/bin/whatweb"
+        },
+        "dnsrecon": {
+            "status": "FOUND",
+            "path": "/usr/bin/dnsrecon"
+        },
+        "dnsenum": {
+            "status": "FOUND",
+            "path": "/usr/bin/dnsenum"
+        },
+        "sslscan": {
+            "status": "FOUND",
+            "path": "/usr/bin/sslscan"
+        },
+        "testssl.sh": {
+            "status": "FOUND",
+            "path": "/usr/local/bin/testssl.sh"
+        },
+        "tcpdump": {
+            "status": "FOUND",
+            "path": "/usr/bin/tcpdump"
+        },
+        "tshark": {
+            "status": "FOUND",
+            "path": "/usr/bin/tshark"
+        },
+        "lynis": {
+            "status": "FOUND",
+            "path": "/usr/sbin/lynis"
+        },
+        "curl": {
+            "status": "FOUND",
+            "path": "/usr/bin/curl"
+        },
+        "httpx": {
+            "status": "FOUND",
+            "path": "/usr/bin/httpx"
+        }
+    },
+    "scope_validation": {
+        "allowed_scope": "192.168.153.0/24",
+        "targets": [
+            {
+                "name": "Metasploitable2",
+                "ip": "192.168.153.136",
+                "in_scope": true
+            },
+            {
+                "name": "Ubuntu1",
+                "ip": "192.168.153.137",
+                "in_scope": true
+            },
+            {
+                "name": "Ubuntu2",
+                "ip": "192.168.153.135",
+                "in_scope": true
+            }
+        ],
+        "all_targets_valid": true
+    }
+}

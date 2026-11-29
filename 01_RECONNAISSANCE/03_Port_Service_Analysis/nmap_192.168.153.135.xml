@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.95 scan initiated Sat Nov 28 08:33:47 2026 as: /usr/lib/nmap/nmap -sV -O -p- -T4 -&#45;osscan-guess -oX 03_Port_Service_Analysis/nmap_192.168.153.135.xml 192.168.153.135 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -sV -O -p- -T4 -&#45;osscan-guess -oX 03_Port_Service_Analysis/nmap_192.168.153.135.xml 192.168.153.135" start="1795872827" startstr="Sat Nov 28 08:33:47 2026" version="7.95" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="65535" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.153.135" addrtype="ipv4"/>
+<address addr="00:0C:29:C2:99:0A" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1795872828" endtime="1795872916"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.153.135" addrtype="ipv4"/>
+<address addr="00:0C:29:C2:99:0A" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65534">
+<extrareasons reason="no-response" count="65534" proto="tcp" ports="1-21,23-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="closed" reason="reset" reason_ttl="64"/><service name="ssh" method="table" conf="3"/></port>
+</ports>
+<os><portused state="closed" proto="tcp" portid="22"/>
+<osmatch name="Linux 2.6.11" accuracy="100" line="50969">
+<osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="2.6.X" accuracy="100"><cpe>cpe:/o:linux:linux_kernel:2.6.11</cpe></osclass>
+</osmatch>
+<osmatch name="Linux 2.6.18" accuracy="100" line="52278">
+<osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="2.6.X" accuracy="100"><cpe>cpe:/o:linux:linux_kernel:2.6.18</cpe></osclass>
+</osmatch>
+<osmatch name="Linux 2.6.20.6" accuracy="100" line="54057">
+<osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="2.6.X" accuracy="100"><cpe>cpe:/o:linux:linux_kernel:2.6.20.6</cpe></osclass>
+</osmatch>
+<osmatch name="Linux 2.6.23" accuracy="100" line="55300">
+<osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="2.6.X" accuracy="100"><cpe>cpe:/o:linux:linux_kernel:2.6.23</cpe></osclass>
+</osmatch>
+<osmatch name="Linux 2.6.39" accuracy="100" line="61443">
+<osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="2.6.X" accuracy="100"><cpe>cpe:/o:linux:linux_kernel:2.6.39</cpe></osclass>
+</osmatch>
+<osmatch name="VMware ESX Server 3.0.2" accuracy="100" line="110621">
+<osclass type="specialized" vendor="VMware" osfamily="ESX Server" osgen="3.X" accuracy="100"><cpe>cpe:/o:vmware:esx:3.0:2</cpe></osclass>
+</osmatch>
+</os>
+<distance value="1"/>
+<times srtt="711" rttvar="378" to="100000"/>
+</host>
+<runstats><finished time="1795872916" timestr="Sat Nov 28 08:35:16 2026" summary="Nmap done at Sat Nov 28 08:35:16 2026; 1 IP address (1 host up) scanned in 89.05 seconds" elapsed="89.05" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

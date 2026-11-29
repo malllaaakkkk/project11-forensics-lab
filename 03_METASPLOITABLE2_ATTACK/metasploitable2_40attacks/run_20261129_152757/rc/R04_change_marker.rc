@@ -1,0 +1,8 @@
+setg ConsoleLogging true
+spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/R04_change_marker.log
+sessions -l
+sessions -C 'echo 'EXPLOITED_BY_MEMBER1' > /tmp/forensic_marker.txt; cat /tmp/forensic_marker.txt' -i 1
+sleep 4
+sessions -l
+spool off
+exit -y

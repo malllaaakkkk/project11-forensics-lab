@@ -1,0 +1,8 @@
+msfadmin
+root
+admin
+user
+tomcat
+postgres
+mysql
+oracle

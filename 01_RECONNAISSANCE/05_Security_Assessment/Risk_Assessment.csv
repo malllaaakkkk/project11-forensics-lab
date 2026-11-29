@@ -1,0 +1,4 @@
+Target,Open Ports Count,Total Findings,Overall Risk Level
+Metasploitable2,31,32,CRITICAL
+Ubuntu1,2,2,LOW
+Ubuntu2,0,0,INFO

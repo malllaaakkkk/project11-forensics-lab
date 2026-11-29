@@ -1,0 +1,54 @@
+================================================================================
+ Metasploitable2 — 40-Attack BALANCED Summary
+================================================================================
+ Run ID     : run_20261129_152757
+ Target     : 192.168.153.136
+ Started    : 2026-11-29T15:27:57
+ Ended      : 2026-11-29T16:03:56
+ Total dur  : 1957.2s (32.6 min)
+ Total      : 40 attempts
+ Sessions   : 11
+ Successful : 28
+
+ID   Phase     Key                   Port  Dur(s)  Sess  Succ  
+--------------------------------------------------------------------------------
+E01  exploit   vsftpd                21    97.6    False False 
+E02  exploit   unreal_ircd           6667  97.4    True  True  
+E03  exploit   samba                 445   98.1    True  True  
+E04  exploit   php_cgi               80    98.0    True  True  
+E05  exploit   distcc                3632  97.5    True  True  
+E06  exploit   java_rmi              1099  98.7    True  True  
+E07  exploit   postgres              5432  98.0    True  True  
+E08  exploit   tomcat_deploy         8180  97.8    True  True  
+E09  exploit   proftpd               2121  98.4    False False 
+E10  exploit   tomcat_upload         8180  97.5    True  True  
+E11  exploit   java_rmi_alt          1099  98.4    True  True  
+E12  exploit   samba_alt             139   98.0    True  True  
+B01  brute     ssh_msfadmin          22    4.0     False False 
+B02  brute     ssh_root              22    150.0   False False 
+B03  brute     ssh_admin             22    150.0   False False 
+B04  brute     ssh_userlist          22    150.0   False False 
+B05  brute     telnet_msfadmin       23    9.9     True  True  
+B06  brute     telnet_root           23    150.0   False False 
+B07  brute     mysql_root_blank      3306  3.7     False True  
+B08  brute     mysql_root_pass       3306  3.9     False False 
+B09  brute     postgres_postgres     5432  41.5    False False 
+B10  brute     postgres_blank        5432  4.7     False False 
+B11  brute     vnc_noauth            5900  3.4     False False 
+B12  brute     vnc_brute             5900  3.8     False False 
+P01  post      hashdump              n/a   7.6     False True  
+P02  post      enum_system           n/a   7.3     False True  
+P03  post      enum_configs          n/a   6.5     False True  
+P04  post      enum_network          n/a   6.6     False True  
+P05  post      local_suggester       n/a   6.5     False True  
+P06  post      ssh_creds             n/a   6.6     False True  
+P07  post      hashdump_retry        n/a   6.6     False True  
+P08  post      enum_system_retry     n/a   6.5     False True  
+P09  post      enum_configs_retry    n/a   6.6     False True  
+P10  post      local_suggester_retry n/a   6.6     False True  
+R01  manual    privesc_sudo          n/a   6.7     False True  
+R02  manual    privesc_nmap          n/a   6.6     False True  
+R03  manual    change_user           n/a   6.6     False True  
+R04  manual    change_marker         n/a   6.5     False True  
+R05  manual    change_sshkey         n/a   6.5     False True  
+R06  manual    nfs_write             n/a   6.6     False True  

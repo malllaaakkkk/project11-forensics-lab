@@ -1,0 +1,70 @@
+{
+    "Metasploitable2": {
+        "ip": "192.168.153.136",
+        "port": 80,
+        "whatweb": {
+            "status": "OK",
+            "output": "\u001b[1m\u001b[34mhttp://192.168.153.136:80\u001b[0m [200 OK] \u001b[1mApache\u001b[0m[\u001b[1m\u001b[32m2.2.8\u001b[0m], \u001b[1mCountry\u001b[0m[\u001b[0m\u001b[22mRESERVED\u001b[0m][\u001b[1m\u001b[31mZZ\u001b[0m], \u001b[1mHTTPServer\u001b[0m[\u001b[1m\u001b[31mUbuntu Linux\u001b[0m][\u001b[1m\u001b[36mApache/2.2.8 (Ubuntu) DAV/2\u001b[0m], \u001b[1mIP\u001b[0m[\u001b[0m\u001b[22m192.168.153.136\u001b[0m], \u001b[1mPHP\u001b[0m[\u001b[1m\u001b[32m5.2.4-2ubuntu5.10\u001b[0m], \u001b[1mTitle\u001b[0m[\u001b[1m\u001b[33mMetasploitable2 - Linux\u001b[0m], \u001b[1mWebDAV\u001b[0m[\u001b[1m\u001b[32m2\u001b[0m], \u001b[1mX-Powered-By\u001b[0m[\u001b[0m\u001b[22mPHP/5.2.4-2ubuntu5.10\u001b[0m]"
+        },
+        "headers": {
+            "status": "OK",
+            "headers": "HTTP/1.1 200 OK\nDate: Sat, 28 Nov 2026 13:42:19 GMT\nServer: Apache/2.2.8 (Ubuntu) DAV/2\nX-Powered-By: PHP/5.2.4-2ubuntu5.10\nContent-Type: text/html"
+        },
+        "httpx": {
+            "status": "OK",
+            "output": ""
+        },
+        "gobuster": {
+            "status": "OK",
+            "paths_found": [
+                "/.htaccess            (Status: 403) [Size: 297]",
+                "/.hta                 (Status: 403) [Size: 292]",
+                "/.htpasswd            (Status: 403) [Size: 297]",
+                "/cgi-bin/             (Status: 403) [Size: 296]",
+                "/dav                  (Status: 301) [Size: 321] [--> http://192.168.153.136/dav/]",
+                "/index                (Status: 200) [Size: 891]",
+                "/index.php            (Status: 200) [Size: 891]",
+                "/phpMyAdmin           (Status: 301) [Size: 328] [--> http://192.168.153.136/phpMyAdmin/]",
+                "/phpinfo.php          (Status: 200) [Size: 48044]",
+                "/phpinfo              (Status: 200) [Size: 48032]",
+                "/server-status        (Status: 403) [Size: 301]",
+                "/test                 (Status: 301) [Size: 322] [--> http://192.168.153.136/test/]",
+                "/twiki                (Status: 301) [Size: 323] [--> http://192.168.153.136/twiki/]"
+            ]
+        },
+        "nikto": {
+            "status": "OK",
+            "output": "- Nikto v2.5.0\n---------------------------------------------------------------------------\n+ Target IP:          192.168.153.136\n+ Target Hostname:    192.168.153.136\n+ Target Port:        80\n+ Start Time:         2026-11-28 08:42:20 (GMT-5)\n---------------------------------------------------------------------------\n+ Server: Apache/2.2.8 (Ubuntu) DAV/2\n+ /: Retrieved x-powered-by header: PHP/5.2.4-2ubuntu5.10.\n+ /: The anti-clickjacking X-Frame-Options header is not present. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options\n+ /: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/\n+ Apache/2.2.8 appears to be outdated (current is at least Apache/2.4.54). Apache 2.2.34 is the EOL for the 2.x branch.\n+ /index: Uncommon header 'tcn' found, with contents: list.\n+ /index: Apache mod_negotiation is enabled with MultiViews, which allows attackers to easily brute force file names. The following alternatives for 'index' were found: index.php. See: http://www.wisec.it/sectou.php?id=4698ebdc59d15,https://exchange.xforce.ibmcloud.com/vulnerabilities/8275\n+ /: Web Server returns a valid response with junk HTTP methods which may cause false positives.\n+ /: HTTP TRACE method is active which suggests the host is vulnerable to XST. See: https://owasp.org/www-community/attacks/Cross_Site_Tracing\n+ /phpinfo.php: Output from the phpinfo() function was found.\n+ /doc/: Directory indexing found.\n+ /doc/: The /doc/ directory is browsable. This may be /usr/doc. See: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-1999-0678\n+ /?=PHPB8B5F2A0-3C92-11d3-A3A9-4C7B08C10000: PHP reveals potentially sensitive information via certain HTTP requests that contain specific QUERY strings. See: OSVDB-12184\n+ /?=PHPE9568F36-D428-11d2-A769-00AA001ACF42: PHP reveals potentially sensitive information via certain HTTP requests that contain specific QUERY strings. See: OSVDB-12184\n+ /?=PHPE9568F34-D428-11d2-A769-00AA001ACF42: PHP reveals potentially sensitive information via certain HTTP requests that contain specific QUERY strings. See: OSVDB-12184\n+ /?=PHPE9568F35-D428-11d2-A769-00AA001ACF42: PHP reveals potentially sensitive information via certain HTTP requests that contain specific QUERY strings. See: OSVDB-12184\n+ /phpMyAdmin/changelog.php: phpMyAdmin is for managing MySQL databases, and should be protected or limited to authorized hosts.\n+ /phpMyAdmin/ChangeLog: Server may leak inodes via ETags, header found with file /phpMyAdmin/ChangeLog, inode: 92462, size: 40540, mtime: Tue Dec  9 12:24:00 2008. See: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2003-1418\n+ /phpMyAdmin/ChangeLog: phpMyAdmin is for managing MySQL databases, and should be protected or limited to authorized hosts.\n+ /test/: Directory indexing found.\n+ /test/: This might be interesting.\n+ /phpinfo.php: PHP is installed, and a test script which runs phpinfo() was found. This gives a lot of system information. See: CWE-552\n+ /icons/: Directory indexing found.\n+ /icons/README: Apache default file found. See: https://www.vntweb.co.uk/apache-restricting-access-to-iconsreadme/\n+ /phpMyAdmin/: phpMyAdmin directory found.\n+ /phpMyAdmin/Documentation.html: phpMyAdmin is for managing MySQL databases, and should be protected or limited to authorized hosts.\n+ /phpMyAdmin/README: phpMyAdmin is for managing MySQL databases, and should be protected or limited to authorized hosts. See: https://typo3.org/\n+ /#wp-config.php#: #wp-config.php# file found. This file contains the credentials.\n+ 8910 requests: 0 error(s) and 27 item(s) reported on remote host\n+ End Time:           2026-11-28 08:42:31 (GMT-5) (11 seconds)\n---------------------------------------------------------------------------\n+ 1 host(s) tested"
+        }
+    },
+    "Ubuntu1": {
+        "ip": "192.168.153.137",
+        "port": 80,
+        "whatweb": {
+            "status": "OK",
+            "output": "\u001b[1m\u001b[34mhttp://192.168.153.137:80\u001b[0m [200 OK] \u001b[1mCountry\u001b[0m[\u001b[0m\u001b[22mRESERVED\u001b[0m][\u001b[1m\u001b[31mZZ\u001b[0m], \u001b[1mHTML5\u001b[0m, \u001b[1mHTTPServer\u001b[0m[\u001b[1m\u001b[31mUbuntu Linux\u001b[0m][\u001b[1m\u001b[36mnginx/1.24.0 (Ubuntu)\u001b[0m], \u001b[1mIP\u001b[0m[\u001b[0m\u001b[22m192.168.153.137\u001b[0m], \u001b[1mTitle\u001b[0m[\u001b[1m\u001b[33mCloud Server 1\u001b[0m], \u001b[1mnginx\u001b[0m[\u001b[1m\u001b[32m1.24.0\u001b[0m]"
+        },
+        "headers": {
+            "status": "OK",
+            "headers": "HTTP/1.1 200 OK\nServer: nginx/1.24.0 (Ubuntu)\nDate: Sat, 28 Nov 2026 13:42:34 GMT\nContent-Type: text/html\nContent-Length: 1057\nLast-Modified: Thu, 08 Oct 2026 15:36:24 GMT\nConnection: keep-alive\nETag: \"6ac7b878-421\"\nAccept-Ranges: bytes"
+        },
+        "httpx": {
+            "status": "OK",
+            "output": ""
+        },
+        "gobuster": {
+            "status": "OK",
+            "paths_found": [
+                "/index.html           (Status: 200) [Size: 1057]"
+            ]
+        },
+        "nikto": {
+            "status": "ERROR",
+            "details": "nikto timed out"
+        }
+    },
+    "Ubuntu2": {
+        "status": "SKIPPED",
+        "reason": "No open web port detected in Module 4"
+    }
+}

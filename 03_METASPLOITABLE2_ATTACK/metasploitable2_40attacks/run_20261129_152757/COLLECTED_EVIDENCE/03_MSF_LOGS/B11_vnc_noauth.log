@@ -1,0 +1,20 @@
+[1m[34m[*][0m Spooling to file /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/B11_vnc_noauth.log...
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/B11_vnc_noauth.rc)> use auxiliary/scanner/vnc/vnc_none_auth
+[0mresource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/B11_vnc_noauth.rc)> set RHOSTS 192.168.153.136
+[0mRHOSTS => 192.168.153.136
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/B11_vnc_noauth.rc)> set RPORT 5900
+[0mRPORT => 5900
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/B11_vnc_noauth.rc)> set STOP_ON_SUCCESS false
+[0m[1m[33m[!][0m Unknown datastore option: STOP_ON_SUCCESS.
+STOP_ON_SUCCESS => false
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/B11_vnc_noauth.rc)> set VERBOSE true
+[0mVERBOSE => true
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/B11_vnc_noauth.rc)> set THREADS 4
+[0mTHREADS => 4
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/B11_vnc_noauth.rc)> run
+[0m[1m[34m[*][0m 192.168.153.136:5900  - 192.168.153.136:5900 - VNC server protocol version: 3.3
+[1m[34m[*][0m 192.168.153.136:5900  - 192.168.153.136:5900 - VNC server security types supported: VNC
+[1m[34m[*][0m 192.168.153.136:5900  - Scanned 1 of 1 hosts (100% complete)
+[1m[34m[*][0m Auxiliary module execution completed
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/B11_vnc_noauth.rc)> spool off
+[0m

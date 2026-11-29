@@ -1,0 +1,16 @@
+{
+    "Metasploitable2": {
+        "sslscan": {
+            "status": "OK",
+            "output": "Version: \u001b[32m2.1.5\u001b[0m\nOpenSSL 3.5.2 5 Aug 2025\n\u001b[0m"
+        },
+        "note": "No HTTPS service was found open in Module 4 port scan for most targets; this check confirms absence or captures config if present."
+    },
+    "Ubuntu1": {
+        "sslscan": {
+            "status": "OK",
+            "output": "Version: \u001b[32m2.1.5\u001b[0m\nOpenSSL 3.5.2 5 Aug 2025\n\u001b[0m"
+        },
+        "note": "No HTTPS service was found open in Module 4 port scan for most targets; this check confirms absence or captures config if present."
+    }
+}

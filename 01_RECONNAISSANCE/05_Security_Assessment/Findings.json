@@ -1,0 +1,359 @@
+{
+    "Metasploitable2": {
+        "open_ports_count": 31,
+        "findings": [
+            {
+                "port": "21",
+                "protocol": "tcp",
+                "service": "ftp",
+                "product": "vsftpd",
+                "version": "2.3.4",
+                "risk_level": "HIGH",
+                "reason": "FTP service exposed \u2014 often allows anonymous login or weak credentials",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "22",
+                "protocol": "tcp",
+                "service": "ssh",
+                "product": "OpenSSH",
+                "version": "4.7p1 Debian 8ubuntu1",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "23",
+                "protocol": "tcp",
+                "service": "telnet",
+                "product": "Linux telnetd",
+                "version": "",
+                "risk_level": "HIGH",
+                "reason": "Telnet is an unencrypted remote access protocol \u2014 credentials are sent in plaintext",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "25",
+                "protocol": "tcp",
+                "service": "smtp",
+                "product": "Postfix smtpd",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "80",
+                "protocol": "tcp",
+                "service": "http",
+                "product": "Apache httpd",
+                "version": "2.2.8",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "111",
+                "protocol": "tcp",
+                "service": "rpcbind",
+                "product": "",
+                "version": "2",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "139",
+                "protocol": "tcp",
+                "service": "netbios-ssn",
+                "product": "Samba smbd",
+                "version": "3.X - 4.X",
+                "risk_level": "MEDIUM",
+                "reason": "SMB file sharing \u2014 common target for lateral movement and known exploits",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "445",
+                "protocol": "tcp",
+                "service": "netbios-ssn",
+                "product": "Samba smbd",
+                "version": "3.X - 4.X",
+                "risk_level": "MEDIUM",
+                "reason": "SMB file sharing \u2014 common target for lateral movement and known exploits",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "512",
+                "protocol": "tcp",
+                "service": "exec",
+                "product": "netkit-rsh rexecd",
+                "version": "",
+                "risk_level": "HIGH",
+                "reason": "rexec/rsh-style service \u2014 legacy remote execution, often insecure",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "513",
+                "protocol": "tcp",
+                "service": "login",
+                "product": "",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "514",
+                "protocol": "tcp",
+                "service": "tcpwrapped",
+                "product": "",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "1099",
+                "protocol": "tcp",
+                "service": "java-rmi",
+                "product": "GNU Classpath grmiregistry",
+                "version": "",
+                "risk_level": "MEDIUM",
+                "reason": "Java RMI registry \u2014 known remote code execution vector in misconfigured setups",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "1524",
+                "protocol": "tcp",
+                "service": "bindshell",
+                "product": "Metasploitable root shell",
+                "version": "",
+                "risk_level": "HIGH",
+                "reason": "rsh-style service \u2014 legacy remote execution, often insecure",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "2049",
+                "protocol": "tcp",
+                "service": "nfs",
+                "product": "",
+                "version": "2-4",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "2121",
+                "protocol": "tcp",
+                "service": "ftp",
+                "product": "ProFTPD",
+                "version": "1.3.1",
+                "risk_level": "HIGH",
+                "reason": "FTP service exposed \u2014 often allows anonymous login or weak credentials",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "3306",
+                "protocol": "tcp",
+                "service": "mysql",
+                "product": "MySQL",
+                "version": "5.0.51a-3ubuntu5",
+                "risk_level": "MEDIUM",
+                "reason": "Database service exposed \u2014 should not be reachable from untrusted networks",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "3632",
+                "protocol": "tcp",
+                "service": "distccd",
+                "product": "distccd",
+                "version": "v1",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "5432",
+                "protocol": "tcp",
+                "service": "postgresql",
+                "product": "PostgreSQL DB",
+                "version": "8.3.0 - 8.3.7",
+                "risk_level": "MEDIUM",
+                "reason": "Database service exposed \u2014 should not be reachable from untrusted networks",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "5900",
+                "protocol": "tcp",
+                "service": "vnc",
+                "product": "VNC",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "6000",
+                "protocol": "tcp",
+                "service": "X11",
+                "product": "",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "6667",
+                "protocol": "tcp",
+                "service": "irc",
+                "product": "UnrealIRCd",
+                "version": "",
+                "risk_level": "MEDIUM",
+                "reason": "IRC service \u2014 historically associated with backdoored builds (e.g. UnrealIRCd)",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "6697",
+                "protocol": "tcp",
+                "service": "irc",
+                "product": "UnrealIRCd",
+                "version": "",
+                "risk_level": "MEDIUM",
+                "reason": "IRC service \u2014 historically associated with backdoored builds (e.g. UnrealIRCd)",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "8009",
+                "protocol": "tcp",
+                "service": "ajp13",
+                "product": "Apache Jserv",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "8180",
+                "protocol": "tcp",
+                "service": "http",
+                "product": "Apache Tomcat/Coyote JSP engine",
+                "version": "1.1",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "8787",
+                "protocol": "tcp",
+                "service": "drb",
+                "product": "Ruby DRb RMI",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "41562",
+                "protocol": "tcp",
+                "service": "java-rmi",
+                "product": "GNU Classpath grmiregistry",
+                "version": "",
+                "risk_level": "MEDIUM",
+                "reason": "Java RMI registry \u2014 known remote code execution vector in misconfigured setups",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "43262",
+                "protocol": "tcp",
+                "service": "mountd",
+                "product": "",
+                "version": "1-3",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "57447",
+                "protocol": "tcp",
+                "service": "nlockmgr",
+                "product": "",
+                "version": "1-4",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "60706",
+                "protocol": "tcp",
+                "service": "status",
+                "product": "",
+                "version": "1",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "53",
+                "protocol": "udp",
+                "service": "domain",
+                "product": "",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "137",
+                "protocol": "udp",
+                "service": "netbios-ns",
+                "product": "",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": 80,
+                "protocol": "tcp",
+                "service": "http",
+                "product": "N/A",
+                "version": "N/A",
+                "risk_level": "LOW",
+                "reason": "Missing security headers (X-Frame-Options / X-Content-Type-Options) detected by Nikto",
+                "evidence_source": "Nikto web scan (Module 5)"
+            }
+        ],
+        "overall_risk": "CRITICAL"
+    },
+    "Ubuntu1": {
+        "open_ports_count": 2,
+        "findings": [
+            {
+                "port": "80",
+                "protocol": "tcp",
+                "service": "http",
+                "product": "nginx",
+                "version": "1.24.0",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            },
+            {
+                "port": "5201",
+                "protocol": "tcp",
+                "service": "iperf3",
+                "product": "",
+                "version": "",
+                "risk_level": "LOW",
+                "reason": "Open port with no known high-risk service signature identified",
+                "evidence_source": "Nmap service/version scan (Module 4)"
+            }
+        ],
+        "overall_risk": "LOW"
+    },
+    "Ubuntu2": {
+        "open_ports_count": 0,
+        "findings": [],
+        "overall_risk": "INFO"
+    }
+}

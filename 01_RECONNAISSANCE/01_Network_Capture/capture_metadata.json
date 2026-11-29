@@ -1,0 +1,7 @@
+{
+    "status": "RUNNING",
+    "pid": 15801,
+    "interface": "eth0",
+    "pcap_file": "01_Network_Capture/baseline_recon_20261128_080835.pcap",
+    "capture_start_time": "2026-11-28T08:08:35.687590"
+}

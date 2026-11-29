@@ -1,0 +1,36 @@
+# ============================================
+# Large binary files — hosted on Google Drive
+# ============================================
+*.pcap
+*.pcapng
+*.cap
+
+# Large data files (>10MB) — hosted on Google Drive
+01_RECONNAISSANCE/06_Traffic_Analysis/Traffic_Analysis_Summary.json
+01_RECONNAISSANCE/06_Traffic_Analysis/tshark_connections.csv
+
+# ============================================
+# System and editor files
+# ============================================
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+env/
+
+# ============================================
+# Sensitive / temporary
+# ============================================
+nohup.out
+*.bak
+*.tmp

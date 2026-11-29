@@ -1,0 +1,8 @@
+setg ConsoleLogging true
+spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/P02_enum_system.log
+use post/linux/gather/enum_system
+set SESSION 1
+run
+sleep 4
+spool off
+exit -y

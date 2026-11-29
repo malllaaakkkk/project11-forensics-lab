@@ -1,0 +1,17 @@
+[1m[34m[*][0m Processing /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P09_enum_configs_retry.rc for ERB directives.
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P09_enum_configs_retry.rc)> setg ConsoleLogging true
+[0mConsole logging is now enabled.
+ConsoleLogging => true
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P09_enum_configs_retry.rc)> spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/P09_enum_configs_retry.log
+[0m[1m[34m[*][0m Spooling to file /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/P09_enum_configs_retry.log...
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P09_enum_configs_retry.rc)> use post/linux/gather/enum_configs
+[0mresource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P09_enum_configs_retry.rc)> set SESSION 1
+[0mSESSION => 1
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P09_enum_configs_retry.rc)> run
+[0m[1m[31m[-][0m Msf::OptionValidateError The following options failed to validate: SESSION.
+[1m[34m[*][0m Post module execution completed
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P09_enum_configs_retry.rc)> sleep 4
+[0mresource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P09_enum_configs_retry.rc)> spool off
+[0m[1m[34m[*][0m Spooling is now disabled
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/P09_enum_configs_retry.rc)> exit -y
+[0m

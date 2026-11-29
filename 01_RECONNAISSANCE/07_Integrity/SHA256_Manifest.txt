@@ -1,0 +1,27 @@
+SHA-256 Evidence Integrity Manifest
+Generated: 2026-11-28T09:10:45.384040
+================================================================================
+
+609816f659b741684726905ac551c3d6655466e7a0e99758fdb98d07cb830326  01_Network_Capture/capture_metadata.json  (202 bytes)
+8ef36c15556c6a49b370bc4568c63d0f2e56c499195f48838f1cb9e2f8e3c7ba  01_Network_Capture/baseline_recon_20261128_081538.pcap  (79737463 bytes)
+ee58342b4040114108516709f1329da9c2a17a9de88f01f3b3b0074e56c080d7  01_Network_Capture/baseline_recon_20261128_080835.pcap  (79940558 bytes)
+f3d5c50969cb2a97d735176a0fc1c91aade83965a1a3d27bbd90dec3ab9cba52  02_Network_Discovery/Discovered_Hosts.csv  (644 bytes)
+7034aefd92dc380203cc2c0c21f3619fe3031df834eb4f2f22540089dac5a62f  03_Port_Service_Analysis/nmap_192.168.153.136.xml  (8940 bytes)
+9eec875c7fffdc4862a0418edf6ca6be678dab3c91a3a3e5b722124464d7d91a  03_Port_Service_Analysis/nmap_192.168.153.135.xml  (3160 bytes)
+ebcb840fae166c8507ce0fa1c8162be3c15ea78f7543dd3383a1ea6b4a21849d  03_Port_Service_Analysis/nmap_udp_192.168.153.135.xml  (4632 bytes)
+fef11c00a1628204027e2be4a5eeab7896ae6a23fc27c269eb4922b4dfceadb0  03_Port_Service_Analysis/OS_Detection.json  (2126 bytes)
+4acbc24001c5bd3477b2bde1e150aa95635b6443023b8aca8a2112db6c60a18e  03_Port_Service_Analysis/nmap_udp_192.168.153.137.xml  (4566 bytes)
+496c3f8da24c3183fb4b9c269a520e263a7e969ba9c8f1bb46a7dc19473d52fc  03_Port_Service_Analysis/nmap_192.168.153.137.xml  (6404 bytes)
+cd0fd7294aa10db9259a634c923a0546c7ce946985cb2efefb5042169c0f84ec  03_Port_Service_Analysis/TCP_Ports.csv  (4948 bytes)
+88697f11cdab26e62742392b3dc554f395d00141222100218ca825855b7aaeea  03_Port_Service_Analysis/nmap_udp_192.168.153.136.xml  (4554 bytes)
+d8c4c997c3b4d633b3385b96cc24928d82a21836bd78cd9d992998783f8378c3  04_Application_Enumeration/TLS_Analysis.json  (666 bytes)
+40b07c08d62ba7ddbc13037eca0bdad6eb0fb372dd862fc65a8f119462459b71  04_Application_Enumeration/DNS_Results.json  (598 bytes)
+44e24e466a30e65d40ba778fba4378fc39b155268590d0fa7e0be85994a4fa15  04_Application_Enumeration/Web_Analysis.json  (7828 bytes)
+cae262b7d65d9ef41e85d4d27eaa15c2e5d47586b1eee935fcc212a0454a4890  05_Security_Assessment/Findings.json  (14504 bytes)
+a2c140f35f1f93d155ec7b0782d3365409839b86bcf17562b55d61976c957304  05_Security_Assessment/Risk_Assessment.csv  (126 bytes)
+b417e7a419122b513bf95c82f2fc906188043b6e150df3165f5b2dd137bc7c36  06_Traffic_Analysis/http_metadata.csv  (4283388 bytes)
+909b9db7f6a9c31766ad9c67e2e483f839fa7c1e234efa5b5c6f7acdfb5aefb2  06_Traffic_Analysis/Traffic_Analysis_Summary.json  (37876747 bytes)
+d3d33f026b93a13fcd3604d41e5128152756d9f38a854bd590a90804f206a2a7  06_Traffic_Analysis/protocol_statistics.txt  (5217 bytes)
+fedc9a71feade193668dc2056aa794e215ae6c2239688f2b92dc5fefddbca32a  06_Traffic_Analysis/tshark_connections.csv  (37613079 bytes)
+44b7c91531664936901d041a6e6899591a3e7b622448ccfe75aa1e6ade5ca4c7  06_Traffic_Analysis/dns_traffic.csv  (129450 bytes)
+5a16dc096b40a776ef096041b56b720a9742f2849a24a80e18b71e9490adb44a  06_Traffic_Analysis/ssh_metadata.csv  (404 bytes)

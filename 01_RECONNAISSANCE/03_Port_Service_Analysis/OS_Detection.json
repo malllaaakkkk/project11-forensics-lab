@@ -1,0 +1,85 @@
+{
+    "Metasploitable2": {
+        "os_matches": [
+            {
+                "name": "Linux 2.6.9 - 2.6.33",
+                "accuracy": "100"
+            }
+        ],
+        "accuracy": "N/A"
+    },
+    "Ubuntu1": {
+        "os_matches": [
+            {
+                "name": "Linux 4.15 - 5.19",
+                "accuracy": "97"
+            },
+            {
+                "name": "OpenWrt 22.03 (Linux 5.10)",
+                "accuracy": "94"
+            },
+            {
+                "name": "Android 9 - 10 (Linux 4.9 - 4.14)",
+                "accuracy": "93"
+            },
+            {
+                "name": "Linux 2.6.32",
+                "accuracy": "93"
+            },
+            {
+                "name": "Linux 5.10 - 5.19",
+                "accuracy": "93"
+            },
+            {
+                "name": "Linux 3.2 - 4.14",
+                "accuracy": "93"
+            },
+            {
+                "name": "Linux 5.4 - 5.10",
+                "accuracy": "93"
+            },
+            {
+                "name": "OpenWrt 21.02 (Linux 5.4)",
+                "accuracy": "93"
+            },
+            {
+                "name": "MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)",
+                "accuracy": "93"
+            },
+            {
+                "name": "Linux 2.6.32 - 3.10",
+                "accuracy": "93"
+            }
+        ],
+        "accuracy": "N/A"
+    },
+    "Ubuntu2": {
+        "os_matches": [
+            {
+                "name": "Linux 2.6.11",
+                "accuracy": "100"
+            },
+            {
+                "name": "Linux 2.6.18",
+                "accuracy": "100"
+            },
+            {
+                "name": "Linux 2.6.20.6",
+                "accuracy": "100"
+            },
+            {
+                "name": "Linux 2.6.23",
+                "accuracy": "100"
+            },
+            {
+                "name": "Linux 2.6.39",
+                "accuracy": "100"
+            },
+            {
+                "name": "VMware ESX Server 3.0.2",
+                "accuracy": "100"
+            }
+        ],
+        "accuracy": "N/A"
+    }
+}

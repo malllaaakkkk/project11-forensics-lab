@@ -1,0 +1,28 @@
+[1m[34m[*][0m Processing /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/R05_change_sshkey.rc for ERB directives.
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/R05_change_sshkey.rc)> setg ConsoleLogging true
+[0mConsole logging is now enabled.
+ConsoleLogging => true
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/R05_change_sshkey.rc)> spool /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/R05_change_sshkey.log
+[0m[1m[34m[*][0m Spooling to file /home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/logs/R05_change_sshkey.log...
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/R05_change_sshkey.rc)> sessions -l
+[0m
+Active sessions
+===============
+
+No active sessions.
+
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/R05_change_sshkey.rc)> sessions -C 'mkdir -p /root/.ssh; echo 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC_kali_key' >> /root/.ssh/authorized_keys; cat /root/.ssh/authorized_keys' -i 1
+[0m[1m[31m[-][0m Invalid session identifier: 1
+[1m[31m[-][0m Session manipulation failed: undefined method `type' for nil ["/usr/share/metasploit-framework/lib/msf/ui/console/command_dispatcher/core.rb:1676:in `block (2 levels) in cmd_sessions'", "/usr/share/metasploit-framework/lib/msf/ui/console/command_dispatcher/core.rb:1673:in `each'", "/usr/share/metasploit-framework/lib/msf/ui/console/command_dispatcher/core.rb:1673:in `block in cmd_sessions'", "/usr/share/metasploit-framework/lib/msf/ui/console/command_dispatcher/core.rb:1672:in `each'", "/usr/share/metasploit-framework/lib/msf/ui/console/command_dispatcher/core.rb:1672:in `cmd_sessions'", "/usr/share/metasploit-framework/lib/rex/ui/text/dispatcher_shell.rb:582:in `run_command'", "/usr/share/metasploit-framework/lib/rex/ui/text/dispatcher_shell.rb:531:in `block in run_single'", "/usr/share/metasploit-framework/lib/rex/ui/text/dispatcher_shell.rb:525:in `each'", "/usr/share/metasploit-framework/lib/rex/ui/text/dispatcher_shell.rb:525:in `run_single'", "/usr/share/metasploit-framework/lib/rex/ui/text/resource.rb:69:in `load_resource'", "/usr/share/metasploit-framework/lib/msf/ui/console/driver.rb:196:in `block in initialize'", "/usr/share/metasploit-framework/lib/msf/ui/console/driver.rb:195:in `each'", "/usr/share/metasploit-framework/lib/msf/ui/console/driver.rb:195:in `initialize'", "/usr/share/metasploit-framework/lib/metasploit/framework/command/console.rb:66:in `new'", "/usr/share/metasploit-framework/lib/metasploit/framework/command/console.rb:66:in `driver'", "/usr/share/metasploit-framework/lib/metasploit/framework/command/console.rb:54:in `start'", "/usr/share/metasploit-framework/lib/metasploit/framework/command/base.rb:82:in `start'", "/usr/bin/msfconsole:23:in `<main>'"]
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/R05_change_sshkey.rc)> sleep 4
+[0mresource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/R05_change_sshkey.rc)> sessions -l
+[0m
+Active sessions
+===============
+
+No active sessions.
+
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/R05_change_sshkey.rc)> spool off
+[0m[1m[34m[*][0m Spooling is now disabled
+resource (/home/kali/projectv1/metasploitable2_40attacks/run_20261129_152757/rc/R05_change_sshkey.rc)> exit -y
+[0m

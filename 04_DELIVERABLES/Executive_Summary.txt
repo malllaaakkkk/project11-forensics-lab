@@ -1,0 +1,22 @@
+RECONNAISSANCE EXECUTIVE SUMMARY
+Generated: 2026-11-28T09:10:45.441345
+============================================================
+
+Target Devices Scanned: 3
+Total Open Ports Found: 33
+Total Security Findings: 34
+Critical-Risk Targets: Metasploitable2
+
+RISK BREAKDOWN BY TARGET:
+  - Metasploitable2: CRITICAL (31 open ports, 32 findings)
+  - Ubuntu1: LOW (2 open ports, 2 findings)
+  - Ubuntu2: INFO (0 open ports, 0 findings)
+
+KEY RECOMMENDATIONS:
+  - Disable or restrict legacy services (FTP, Telnet, rexec/rsh) on Metasploitable2.
+  - Enforce authentication and network segmentation for exposed database services.
+  - Apply missing HTTP security headers across all web services.
+  - Monitor SSH access on Ubuntu1 closely given its role in the planned attack scenario.
+
+EVIDENCE INTEGRITY:
+  All collected evidence has been hashed with SHA-256. See SHA256_Manifest.txt for full details.
