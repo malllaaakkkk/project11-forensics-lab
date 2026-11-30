@@ -1,172 +1,257 @@
-# Project 11 — Digital Forensics and Incident Investigation After a Simulated Attack
-## Member 1 Deliverable: Lab Environment & Incident Simulation
+<div align="center">
 
-**Course:** CET332 — Penetration Testing and Ethical Hacking Projects (Fall 2026)
-**Role:** Member 1 — responsible for lab setup, reconnaissance, and attack simulation
+# 🔴 PROJECT 11 — DIGITAL FORENSICS & INCIDENT INVESTIGATION 🟢
+### *After a Simulated Attack*
+
+![Status](https://img.shields.io/badge/STATUS-COMPLETE-39FF14?style=for-the-badge&labelColor=0D0D0D)
+![Course](https://img.shields.io/badge/CET332-Fall%202026-FF0000?style=for-the-badge&labelColor=0D0D0D)
+![Role](https://img.shields.io/badge/ROLE-MEMBER%201-39FF14?style=for-the-badge&labelColor=0D0D0D)
+![Environment](https://img.shields.io/badge/ENVIRONMENT-ISOLATED%20LAB-FF0000?style=for-the-badge&labelColor=0D0D0D)
+
+**Lab Environment Setup • Reconnaissance Framework • Simulated Attack Chains**
+
+[Overview](#-overview) • [Topology](#-lab-topology) • [Structure](#-repository-structure) • [Recon](#-phase-1--reconnaissance) • [Ubuntu1](#-phase-2--ubuntu1-attack-chain) • [Metasploitable2](#-phase-3--metasploitable2-attack-chain) • [Large Files](#-large-files--google-drive) • [Team](#-team)
+
+</div>
 
 ---
 
-## 1. Overview
+## 🟢 Overview
 
-This repository documents the full lab environment setup, reconnaissance phase,
-and simulated attack chain executed against two intentionally vulnerable targets
-(Metasploitable2 and Ubuntu1) inside an isolated VMware network. All evidence
-collected here (logs, PCAPs, timestamps, and reports) serves as the Ground Truth
-for the rest of the team's forensic investigation (host analysis, network
-analysis, and timeline correlation).
+This repository documents the complete **lab setup**, **reconnaissance phase**,
+and **simulated attack chains** executed against two intentionally vulnerable
+targets — **Metasploitable2** 🔴 and **Ubuntu1** 🔴 — inside an isolated VMware
+network. Every log, PCAP, timestamp, and report here forms the **Ground Truth**
+used by the rest of the team for host analysis, network analysis, and timeline
+correlation.
 
-## 2. Lab Topology
+> ⚠️ **All activity took place inside an isolated, offline VMware Host-Only
+> network with zero internet access.** No external or production systems were
+> ever involved. See [Ethical Statement](#-ethical-statement).
 
-| System | IP Address | Role |
-|---|---|---|
-| Kali Linux | 192.168.153.129 | Attacker machine |
-| Metasploitable2 | 192.168.153.136 | Primary target (intentionally vulnerable) |
-| Ubuntu1 | 192.168.153.137 | Secondary target (SSH-based attack chain) |
-| Ubuntu2 | 192.168.153.135 | Baseline / normal traffic generator |
+---
 
-**Network:** VMware Host-Only, isolated subnet `192.168.153.0/24`, no internet access.
+## 🔴 Lab Topology
 
-Full details: [`00_DOCUMENTATION/VM_Inventory.md`](00_DOCUMENTATION/VM_Inventory.md)
-Incident scenario: [`00_DOCUMENTATION/incident-description.md`](00_DOCUMENTATION/incident-description.md)
+<div align="center">
 
-## 3. Repository Structure
+| 🖥️ System | 🌐 IP Address | 🎯 Role |
+|:---:|:---:|:---:|
+| **Kali Linux** | `192.168.153.129` | 🔴 Attacker machine |
+| **Metasploitable2** | `192.168.153.136` | 🎯 Primary target *(intentionally vulnerable)* |
+| **Ubuntu1** | `192.168.153.137` | 🎯 Secondary target *(SSH attack chain)* |
+| **Ubuntu2** | `192.168.153.135` | 🟢 Baseline / normal traffic generator |
+
+</div>
+
+**Network:** VMware Host-Only • Subnet `192.168.153.0/24` • 🚫 No internet access
+
+📄 Full details: [`00_DOCUMENTATION/VM_Inventory.md`](00_DOCUMENTATION/VM_Inventory.md)
+📄 Incident scenario: [`00_DOCUMENTATION/incident-description.md`](00_DOCUMENTATION/incident-description.md)
+📄 Timeline: [`00_DOCUMENTATION/PROJECT_TIMELINE.md`](00_DOCUMENTATION/PROJECT_TIMELINE.md)
+📄 Full technical log: [`00_DOCUMENTATION/PROJECT_WORK_LOG.md`](00_DOCUMENTATION/PROJECT_WORK_LOG.md)
+
+---
+
+## 📁 Repository Structure
 
 ```
-projectv1/
-├── 00_DOCUMENTATION/          # Incident description, VM inventory, project timeline
-├── 01_RECONNAISSANCE/         # Full reconnaissance framework (Modules 1-8)
-│   ├── 01_Network_Capture/    # Baseline PCAPs (large files on Google Drive)
-│   ├── 02_Network_Discovery/  # Discovered hosts
+project11-forensics-lab/
+│
+├── .gitignore
+├── README.md
+│
+├── 00_DOCUMENTATION/
+│   ├── incident-description.md
+│   ├── VM_Inventory.md
+│   ├── PROJECT_TIMELINE.md
+│   └── PROJECT_WORK_LOG.md
+│
+├── 01_RECONNAISSANCE/                 🔵 8-module recon framework
+│   ├── 01_Network_Capture/            (large PCAPs → Google Drive)
+│   ├── 02_Network_Discovery/
 │   ├── 03_Port_Service_Analysis/
 │   ├── 04_Application_Enumeration/
 │   ├── 05_Security_Assessment/
-│   ├── 06_Traffic_Analysis/
-│   ├── 07_Integrity/          # SHA-256 manifests
-│   └── scripts/                # module1.py – module8.py
-├── 02_UBUNTU1_ATTACK/          # Ubuntu1 SSH attack chain + results + PCAP
-├── 03_METASPLOITABLE2_ATTACK/  # 40-attack automated run + COLLECTED_EVIDENCE
-├── 04_DELIVERABLES/            # Final reports (HTML, TXT, JSON)
-└── custom_wordlist.txt         # Wordlist used for SSH brute-force (Ubuntu1)
+│   ├── 06_Traffic_Analysis/           (large files → Google Drive)
+│   ├── 07_Integrity/                  (SHA-256 manifest)
+│   └── scripts/                       (module1.py – module8.py)
+│
+├── 02_UBUNTU1_ATTACK/                 🔴 SSH-based attack chain
+│   ├── attack_ubuntu1.py
+│   └── ubuntu1_attack_results/
+│
+├── 03_METASPLOITABLE2_ATTACK/         🔴 40-attack automated run
+│   ├── member1_metasploitable2_40attacks.py
+│   └── metasploitable2_40attacks/run_20261129_152757/
+│       └── COLLECTED_EVIDENCE/
+│
+└── 04_DELIVERABLES/                   📊 Final reports
+    ├── Full_Technical_Report.html
+    ├── Executive_Summary.txt
+    └── Environment_Report.json
 ```
 
-## 4. Phase 1 — Reconnaissance (`01_RECONNAISSANCE/`)
+---
 
-An 8-module Python reconnaissance framework was built and executed from Kali
-against all three targets prior to any attack activity, establishing a security
+## 🟢 Phase 1 — Reconnaissance
+
+An **8-module Python framework** was built and executed from Kali against all
+three targets *before* any attack activity, establishing a full security
 baseline.
 
-| Module | Purpose |
-|---|---|
-| 1 | Environment & scope validation |
-| 2 | Automatic network capture (tcpdump) |
-| 3 | Network discovery (arp-scan, netdiscover, nmap) |
-| 4 | Port, service & OS enumeration (nmap full scan) |
-| 5 | Web / DNS / TLS enumeration |
-| 6 | Network traffic analysis (tshark) |
-| 7 | Security assessment & risk correlation |
-| 8 | Evidence integrity (SHA-256) & reporting |
+<div align="center">
 
-**Key results:**
-- 33 open ports discovered across targets
-- Metasploitable2 risk level: **CRITICAL** (32 findings — FTP, Telnet, legacy rsh services, exposed databases)
-- Ubuntu1 risk level: **LOW** (2 findings)
-- Full report: [`04_DELIVERABLES/Full_Technical_Report.html`](04_DELIVERABLES/Full_Technical_Report.html)
-- Executive summary: [`04_DELIVERABLES/Executive_Summary.txt`](04_DELIVERABLES/Executive_Summary.txt)
+| # | Module | Purpose |
+|:---:|---|---|
+| 1️⃣ | Environment Validation | Scope, tools, interface verification |
+| 2️⃣ | Network Capture | Automatic `tcpdump` session |
+| 3️⃣ | Network Discovery | `arp-scan`, `netdiscover`, `nmap` cross-check |
+| 4️⃣ | Port & Service Enum | Full TCP/UDP scan, OS fingerprinting |
+| 5️⃣ | App Intelligence | Web / DNS / TLS enumeration |
+| 6️⃣ | Traffic Analysis | `tshark` — connections, DNS, HTTP, SSH |
+| 7️⃣ | Security Assessment | Risk correlation & scoring |
+| 8️⃣ | Integrity & Reporting | SHA-256 + HTML/exec reports |
 
-**Note:** SSH on Ubuntu1 was installed and enabled after the initial recon scan
-to support the planned attack scenario — documented transparently in the report.
+</div>
 
-## 5. Phase 2 — Ubuntu1 Attack Chain (`02_UBUNTU1_ATTACK/`)
+### 🚦 Risk Results
 
-Script: `attack_ubuntu1.py` — automated SSH-based attack chain with live
-Ground Truth logging and continuous packet capture.
+![Metasploitable2](https://img.shields.io/badge/METASPLOITABLE2-CRITICAL-FF0000?style=flat-square) 32 findings — FTP, Telnet, legacy rsh, exposed databases
+![Ubuntu1](https://img.shields.io/badge/UBUNTU1-LOW-39FF14?style=flat-square) 2 findings
+![Ubuntu2](https://img.shields.io/badge/UBUNTU2-INFO-888888?style=flat-square) No open ports
+
+📊 Full report: [`04_DELIVERABLES/Full_Technical_Report.html`](04_DELIVERABLES/Full_Technical_Report.html)
+📄 Executive summary: [`04_DELIVERABLES/Executive_Summary.txt`](04_DELIVERABLES/Executive_Summary.txt)
+
+> ℹ️ SSH on Ubuntu1 was installed and enabled **after** this scan to support
+> the planned attack scenario — documented transparently in the report.
+
+---
+
+## 🔴 Phase 2 — Ubuntu1 Attack Chain
+
+**Script:** [`02_UBUNTU1_ATTACK/attack_ubuntu1.py`](02_UBUNTU1_ATTACK/attack_ubuntu1.py)
+Automated SSH-based attack chain with live Ground Truth logging + continuous packet capture.
+
+<div align="center">
 
 | Stage | Result |
-|---|---|
-| Port/web reconnaissance | ✅ Success |
-| SSH brute-force (Hydra) | ✅ Success — `john:1` found in ~3 seconds |
+|---|:---:|
+| Port / web reconnaissance | ✅ Success |
+| SSH brute-force (Hydra) | ✅ `john:1` found in ~3 seconds |
 | SSH login verification | ✅ Success |
-| Privilege escalation (PwnKit CVE-2021-4034, SUID/capability enumeration, LinPEAS) | ⚠️ **Attempted — not achieved.** System was patched (Ubuntu 24.04); no exploitable sudo rule, SUID binary, or capability was found. |
-| Persistence / data access / anti-forensics steps requiring root | ⚠️ Failed (access denied) — direct consequence of the failed privilege escalation above |
+| Privilege escalation *(PwnKit, SUID/capability enum, LinPEAS)* | ⚠️ **Attempted — not achieved** |
+| Persistence / data access / anti-forensics *(requires root)* | ❌ Access denied |
 
-This outcome is treated as a valid forensic finding: the attacker achieved
-**initial access only**, and was blocked from further impact by correct
-sudoers configuration and up-to-date patching. Full timeline:
-[`02_UBUNTU1_ATTACK/ubuntu1_attack_results/ground_truth_log.csv`](02_UBUNTU1_ATTACK/ubuntu1_attack_results/ground_truth_log.csv)
+</div>
 
-## 6. Phase 3 — Metasploitable2 Attack Chain (`03_METASPLOITABLE2_ATTACK/`)
+> 🎯 **Forensic Finding:** The attacker achieved **initial access only**. System
+> was fully patched against PwnKit (CVE-2021-4034), `john` had no sudo rule,
+> no exploitable SUID binary or capability existed. Privilege escalation was
+> blocked by correct patching and sudoers configuration.
 
-Script: `member1_metasploitable2_40attacks.py` — automated Metasploit-based
-attack orchestrator covering 40 attack attempts across 4 categories.
+📄 Full timeline: [`02_UBUNTU1_ATTACK/ubuntu1_attack_results/ground_truth_log.csv`](02_UBUNTU1_ATTACK/ubuntu1_attack_results/ground_truth_log.csv)
 
-| Group | Attempts | Sessions Opened | Notes |
-|---|---|---|---|
-| Direct Exploits (E01–E12) | 12 | 10 | vsftpd (E01) and ProFTPD (E09) failed |
-| Brute Force (B01–B12) | 12 | 1 confirmed interactive (Telnet) | MySQL root blank password found valid credentials |
-| Post-Exploitation (P01–P10) | 10 | 0 verified | Sessions had already closed between sequential `msfconsole` runs |
-| Privesc / System Changes (R01–R06) | 6 | 0 verified | Same session-timing limitation as above |
+---
 
-**Total duration:** 32.6 minutes | **PCAP:** 26,000 packets, 5.9 MB
+## 🔴 Phase 3 — Metasploitable2 Attack Chain
 
-**Known limitation (documented transparently):** the automation script logged
-P01–R06 as `success=True` based on output length (>200 characters) rather than
-verified session state. These steps were *attempted and logged*, but their
-actual effect on the target could not be independently confirmed and should be
-treated as unverified rather than confirmed findings.
+**Script:** [`03_METASPLOITABLE2_ATTACK/member1_metasploitable2_40attacks.py`](03_METASPLOITABLE2_ATTACK/member1_metasploitable2_40attacks.py)
+40 automated Metasploit-based attack attempts across 4 categories.
 
-Full evidence package: [`03_METASPLOITABLE2_ATTACK/metasploitable2_40attacks/run_20261129_152757/COLLECTED_EVIDENCE/`](03_METASPLOITABLE2_ATTACK/metasploitable2_40attacks/run_20261129_152757/COLLECTED_EVIDENCE/)
+<div align="center">
+
+| Group | Attempts | Sessions | Notes |
+|---|:---:|:---:|---|
+| 🔴 Direct Exploits (E01–E12) | 12 | **10** | vsftpd (E01) & ProFTPD (E09) failed |
+| 🔴 Brute Force (B01–B12) | 12 | **1** interactive (Telnet) | MySQL root blank password → valid creds |
+| 🟡 Post-Exploitation (P01–P10) | 10 | 0 verified | Sessions closed between runs |
+| 🟡 Privesc / Changes (R01–R06) | 6 | 0 verified | Same session-timing limitation |
+
+</div>
+
+**⏱️ Duration:** 32.6 minutes &nbsp;|&nbsp; **📦 PCAP:** 26,000 packets, 5.9 MB
+
+> ⚠️ **Known Limitation (documented transparently):** P01–R06 were logged as
+> `success=True` by the script based on output length (>200 chars), not
+> verified session state. These are **attempted and logged**, not confirmed
+> findings — flagged explicitly to preserve evidentiary accuracy.
+
+📦 Full evidence package: [`03_METASPLOITABLE2_ATTACK/.../COLLECTED_EVIDENCE/`](03_METASPLOITABLE2_ATTACK/metasploitable2_40attacks/run_20261129_152757/COLLECTED_EVIDENCE/)
 containing PCAPs, per-attack console outputs, MSF logs, RC scripts, Ground
-Truth CSV, summary reports, SHA-256 manifest, and wordlists used.
+Truth CSV, summary reports, SHA-256 manifest, and wordlists.
 
-## 7. Large Files (Google Drive)
+---
 
-Due to GitHub's 100 MB file size limit, the following evidence files are hosted
-on Google Drive instead:
+## ☁️ Large Files — Google Drive
 
-**Google Drive Folder:** https://drive.google.com/open?id=1-mebdsxlwJZOxCLukcF4I98qjeBrX_5_
+GitHub's 100 MB limit meant the following evidence files are hosted externally:
 
-| File | Size | Location |
-|---|---|---|
-| baseline_recon_20261128_080835.pcap | 77 MB | Google Drive |
-| baseline_recon_20261128_081538.pcap | 77 MB | Google Drive |
-| ubuntu1_attack_20261128_124445.pcap | 18 MB | Google Drive |
-| Traffic_Analysis_Summary.json | 37 MB | Google Drive |
-| tshark_connections.csv | 36 MB | Google Drive |
+<div align="center">
 
-## 8. Evidence Integrity
+### 📂 [**Open Google Drive Folder**](https://drive.google.com/drive/folders/1-mebdsxlwJZOxCLukcF4I98qjeBrX_5_?usp=sharing)
 
-All collected evidence was hashed with SHA-256 for chain-of-custody purposes:
+| File | Size | Phase |
+|---|:---:|---|
+| `baseline_recon_20261128_080835.pcap` | 77 MB | Reconnaissance |
+| `baseline_recon_20261128_081538.pcap` | 77 MB | Reconnaissance |
+| `Traffic_Analysis_Summary.json` | 37 MB | Reconnaissance |
+| `tshark_connections.csv` | 36 MB | Reconnaissance |
+| `ubuntu1_attack_20261128_124445.pcap` | 18 MB | Ubuntu1 Attack |
 
-- Reconnaissance: [`01_RECONNAISSANCE/07_Integrity/SHA256_Manifest.txt`](01_RECONNAISSANCE/07_Integrity/SHA256_Manifest.txt)
-- Metasploitable2: [`03_METASPLOITABLE2_ATTACK/.../07_INTEGRITY/sha256_manifest.txt`](03_METASPLOITABLE2_ATTACK/metasploitable2_40attacks/run_20261129_152757/COLLECTED_EVIDENCE/07_INTEGRITY/sha256_manifest.txt)
+</div>
 
-## 9. VM Snapshots
+---
+
+## 🔐 Evidence Integrity
+
+All collected evidence was hashed with **SHA-256** for chain-of-custody:
+
+- 🔎 Reconnaissance: [`01_RECONNAISSANCE/07_Integrity/SHA256_Manifest.txt`](01_RECONNAISSANCE/07_Integrity/SHA256_Manifest.txt)
+- 🔎 Metasploitable2: [`.../COLLECTED_EVIDENCE/07_INTEGRITY/sha256_manifest.txt`](03_METASPLOITABLE2_ATTACK/metasploitable2_40attacks/run_20261129_152757/COLLECTED_EVIDENCE/07_INTEGRITY/sha256_manifest.txt)
+
+## 📸 VM Snapshots
+
+<div align="center">
 
 | Snapshot | Timing | VMs |
-|---|---|---|
-| Clean-Baseline | Before any scanning/attack activity | All four |
-| Post-Recon-Baseline | After the 8-module reconnaissance script completed | All four |
-| Post-Incident | After the full attack chain simulation | All four |
+|---|---|:---:|
+| 🟢 `Clean-Baseline` | Before any scanning/attack | All four |
+| 🟢 `Post-Recon-Baseline` | After the 8-module recon script | All four |
+| 🔴 `Post-Incident` | After full attack chain simulation | All four |
 
-## 10. Technical Execution Log
+</div>
 
-A full technical breakdown of every command, script modification, directory
-restructuring step, Git/GitHub setup, and Google Drive upload process is
-documented in [`00_DOCUMENTATION/TECHNICAL_WORK_LOG.md`](00_DOCUMENTATION/TECHNICAL_WORK_LOG.md).
+---
 
-## 11. Team
+## 👥 Team
 
-- **Member 1** — Lab Environment & Incident Simulation *(this repository)*
-- **Member 2** — Host-Based Digital Forensics *(separate deliverable)*
-- **Member 3** — Network Forensics & Traffic Analysis *(separate deliverable)*
-- **Member 4** — Evidence Integrity, Timeline & Incident Investigation *(separate deliverable)*
+<div align="center">
 
-## 12. Ethical Statement
+| Member | Responsibility |
+|---|---|
+| 🔴 **Member 1** | Lab Environment & Incident Simulation *(this repository)* |
+| 🟢 Member 2 | Host-Based Digital Forensics |
+| 🟢 Member 3 | Network Forensics & Traffic Analysis |
+| 🟢 Member 4 | Evidence Integrity, Timeline & Incident Investigation |
 
-All attacks in this project were performed inside an isolated lab environment
-(VMware Host-Only network, no internet access) against intentionally vulnerable
-systems (Metasploitable2) and a purpose-built target (Ubuntu1) configured by
-the team for this exercise only. No external or production systems were
-targeted. This work is part of an authorized university course project
-(CET332, Fall 2026) and is not to be reproduced outside a similarly isolated
-and authorized environment.
+</div>
+
+---
+
+## ⚖️ Ethical Statement
+
+All attacks in this project were performed inside an **isolated lab environment**
+(VMware Host-Only network, zero internet access) against intentionally
+vulnerable systems (Metasploitable2) and a purpose-built target (Ubuntu1)
+configured by the team for this exercise only. **No external or production
+systems were targeted.** This work is part of an authorized university course
+project (CET332, Fall 2026) and must not be reproduced outside a similarly
+isolated and authorized environment.
+
+<div align="center">
+
+![Made with](https://img.shields.io/badge/MADE%20WITH-Kali%20Linux-FF0000?style=for-the-badge&logo=kalilinux&logoColor=39FF14&labelColor=0D0D0D)
+
+</div>
