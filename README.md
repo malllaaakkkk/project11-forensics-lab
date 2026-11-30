@@ -10,7 +10,7 @@
 
 **Lab Environment Setup • Reconnaissance Framework • Simulated Attack Chains**
 
-[Overview](#-overview) • [Topology](#-lab-topology) • [Structure](#-repository-structure) • [Recon](#-phase-1--reconnaissance) • [Ubuntu1](#-phase-2--ubuntu1-attack-chain) • [Metasploitable2](#-phase-3--metasploitable2-attack-chain) • [Large Files](#-large-files--google-drive) • [Team](#-team)
+[Overview](#-overview) • [Topology](#-lab-topology) • [Structure](#-repository-structure) • [Recon](#-phase-1--reconnaissance) • [Ubuntu1](#-phase-2--ubuntu1-attack-chain) • [Metasploitable2](#-phase-3--metasploitable2-attack-chain) • [Large Files](#️-large-files--google-drive) • [Team](#-team)
 
 </div>
 
@@ -27,7 +27,7 @@ correlation.
 
 > ⚠️ **All activity took place inside an isolated, offline VMware Host-Only
 > network with zero internet access.** No external or production systems were
-> ever involved. See [Ethical Statement](#-ethical-statement).
+> ever involved. See [Ethical Statement](#️-ethical-statement).
 
 ---
 
@@ -55,38 +55,82 @@ correlation.
 
 ## 📁 Repository Structure
 
+> 🐙 `[GitHub]` = stored in this repository &nbsp;&nbsp;|&nbsp;&nbsp; ☁️ `[Google Drive]` = [**large file → open Drive folder**](https://drive.google.com/drive/folders/1-mebdsxlwJZOxCLukcF4I98qjeBrX_5_?usp=sharing)
+
 ```
 project11-forensics-lab/
 │
 ├── .gitignore
-├── README.md
+├── README.md                                       🐙 [GitHub]
 │
-├── 00_DOCUMENTATION/
+├── 00_DOCUMENTATION/                                🐙 [GitHub]
 │   ├── incident-description.md
 │   ├── VM_Inventory.md
 │   ├── PROJECT_TIMELINE.md
 │   └── PROJECT_WORK_LOG.md
 │
-├── 01_RECONNAISSANCE/                 🔵 8-module recon framework
-│   ├── 01_Network_Capture/            (large PCAPs → Google Drive)
-│   ├── 02_Network_Discovery/
-│   ├── 03_Port_Service_Analysis/
-│   ├── 04_Application_Enumeration/
-│   ├── 05_Security_Assessment/
-│   ├── 06_Traffic_Analysis/           (large files → Google Drive)
-│   ├── 07_Integrity/                  (SHA-256 manifest)
-│   └── scripts/                       (module1.py – module8.py)
+├── 01_RECONNAISSANCE/                                🐙 [GitHub]
+│   ├── 01_Network_Capture/                           🐙 [GitHub] (only metadata.json)
+│   │   ├── baseline_recon_..._080835.pcap            ☁️ [Google Drive]
+│   │   ├── baseline_recon_..._081538.pcap            ☁️ [Google Drive]
+│   │   └── capture_metadata.json                     🐙 [GitHub]
+│   │
+│   ├── 02_Network_Discovery/                         🐙 [GitHub]
+│   │   └── Discovered_Hosts.csv
+│   │
+│   ├── 03_Port_Service_Analysis/                     🐙 [GitHub]
+│   │   ├── TCP_Ports.csv
+│   │   ├── OS_Detection.json
+│   │   └── nmap_*.xml
+│   │
+│   ├── 04_Application_Enumeration/                   🐙 [GitHub]
+│   │   ├── Web_Analysis.json
+│   │   ├── DNS_Results.json
+│   │   └── TLS_Analysis.json
+│   │
+│   ├── 05_Security_Assessment/                       🐙 [GitHub]
+│   │   ├── Findings.json
+│   │   └── Risk_Assessment.csv
+│   │
+│   ├── 06_Traffic_Analysis/                          🐙 [GitHub] (only small files)
+│   │   ├── protocol_statistics.txt                   🐙 [GitHub]
+│   │   ├── ssh_metadata.csv                          🐙 [GitHub]
+│   │   ├── http_metadata.csv                         🐙 [GitHub]
+│   │   ├── dns_traffic.csv                           🐙 [GitHub]
+│   │   ├── Traffic_Analysis_Summary.json             ☁️ [Google Drive]
+│   │   └── tshark_connections.csv                    ☁️ [Google Drive]
+│   │
+│   ├── 07_Integrity/                                 🐙 [GitHub]
+│   │   └── SHA256_Manifest.txt
+│   │
+│   └── scripts/                                      🐙 [GitHub]
+│       ├── module1_environment.py
+│       ├── module2_capture.py
+│       └── ... (up to module8_reporting.py)
 │
-├── 02_UBUNTU1_ATTACK/                 🔴 SSH-based attack chain
+├── 02_UBUNTU1_ATTACK/                                 🐙 [GitHub]
 │   ├── attack_ubuntu1.py
 │   └── ubuntu1_attack_results/
+│       ├── ground_truth_log.csv                      🐙 [GitHub]
+│       └── ubuntu1_attack_..._124445.pcap            ☁️ [Google Drive]
 │
-├── 03_METASPLOITABLE2_ATTACK/         🔴 40-attack automated run
+├── 03_METASPLOITABLE2_ATTACK/                         🐙 [GitHub]
 │   ├── member1_metasploitable2_40attacks.py
-│   └── metasploitable2_40attacks/run_20261129_152757/
-│       └── COLLECTED_EVIDENCE/
+│   └── metasploitable2_40attacks/
+│       └── run_20261129_152757/
+│           ├── COLLECTED_EVIDENCE/                   🐙 [GitHub]
+│           │   ├── 01_PCAP_NETWORK_TRAFFIC/          🐙 [GitHub] (5.9 MB)
+│           │   ├── 02_CONSOLE_OUTPUTS/               🐙 [GitHub]
+│           │   ├── 03_MSF_LOGS/                      🐙 [GitHub]
+│           │   ├── 04_RC_SCRIPTS/                    🐙 [GitHub]
+│           │   ├── 05_GROUND_TRUTH/                  🐙 [GitHub]
+│           │   ├── 06_REPORTS/                       🐙 [GitHub]
+│           │   ├── 07_INTEGRITY/                     🐙 [GitHub]
+│           │   ├── 08_WORDLISTS/                     🐙 [GitHub]
+│           │   └── COLLECTED_EVIDENCE_MANIFEST.txt   🐙 [GitHub]
+│           └── (original raw folders)
 │
-└── 04_DELIVERABLES/                   📊 Final reports
+└── 04_DELIVERABLES/                                   🐙 [GitHub]
     ├── Full_Technical_Report.html
     ├── Executive_Summary.txt
     └── Environment_Report.json
